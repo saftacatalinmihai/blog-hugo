@@ -1,0 +1,155 @@
+{{- /*
+  Landing page. Replaces LoveIt's home on purpose: the home page is built as an
+  LCARS frame (an elbow, a segmented side bar, a closing elbow), the shape of the
+  thing this blog has been building since 2026. Post pages keep the LoveIt theme.
+  Styles: static/css/landing.css
+*/ -}}
+{{- $posts := where (where .Site.RegularPages "Section" "posts") "Draft" false -}}
+{{- $posts = $posts.ByDate.Reverse -}}
+{{- $featured := index $posts 0 -}}
+{{- $series := slice -}}
+{{- range $posts.ByDate -}}
+  {{- if hasPrefix .File.BaseFileName "lcars_" -}}{{- $series = $series | append . -}}{{- end -}}
+{{- end -}}
+{{- $rest := slice -}}
+{{- range $posts -}}
+  {{- if and (ne .Permalink $featured.Permalink) (not (hasPrefix .File.BaseFileName "lcars_")) -}}{{- $rest = $rest | append . -}}{{- end -}}
+{{- end -}}
+{{- $title := .Site.Title | default .Site.Params.title | default "Mihai Safta" -}}
+{{- $intro := "I’m a software architect in Bucharest. I write about stream processing, software architecture, and the Star Trek computer I’m building with a crew of AI agents." -}}
+<!doctype html>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $intro }}">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ $title }}" href="{{ "index.xml" | relURL }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
+  <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+  <link rel="me" href="https://fosstodon.org/@mihaisafta">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $intro }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "profile.jpeg" | absURL }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="{{ "css/landing.css" | relURL }}">
+  {{- with .Site.Params.analytics.plausible.dataDomain }}
+  <script defer data-domain="{{ . }}" src="https://plausible.io/js/plausible.js"></script>
+  {{- end }}
+</head>
+<body>
+<div class="frame">
+
+  <header class="top">
+    <a class="corner" href="{{ "/" | relURL }}" aria-label="{{ $title }}, home"></a>
+    <nav class="bar" aria-label="Site">
+      <span class="seg seg-fill" aria-hidden="true"></span>
+      <a class="seg seg-a" href="{{ "posts/" | relURL }}">Posts</a>
+      <a class="seg seg-b" href="{{ "tags/" | relURL }}">Tags</a>
+      <a class="seg seg-c" href="{{ "index.xml" | relURL }}">RSS</a>
+      <span class="seg seg-end" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <aside class="side" aria-label="On this page">
+    <a class="block block-latest" href="#latest">Latest</a>
+    <a class="block block-series" href="#lcars">LCARS</a>
+    <a class="block block-writing" href="#writing">Writing</a>
+    <a class="block block-about" href="#about">About</a>
+    <span class="block block-rest" aria-hidden="true"></span>
+  </aside>
+
+  <main class="content">
+    <section class="intro">
+      <h1>{{ $title }}</h1>
+      <p class="lede">{{ $intro }}</p>
+    </section>
+
+    <section id="latest" class="sec sec-latest" aria-labelledby="latest-h">
+      <h2 id="latest-h">Latest post</h2>
+      <article class="feature">
+        {{- with $featured.Params.images }}
+        <a class="feature-img" href="{{ $featured.RelPermalink }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ index . 0 }}" alt="" width="1200" height="630" loading="eager">
+        </a>
+        {{- end }}
+        <h3><a href="{{ $featured.RelPermalink }}">{{ $featured.Title }}</a></h3>
+        <p class="meta"><time datetime="{{ $featured.Date.Format "2006-01-02" }}">{{ $featured.Date.Format "2 January 2006" }}</time>, {{ $featured.ReadingTime }} min read</p>
+        <p>{{ with $featured.Description }}{{ . }}{{ else }}{{ $featured.Summary | plainify | truncate 260 }}{{ end }}</p>
+        <a class="read" href="{{ $featured.RelPermalink }}">Read the post</a>
+      </article>
+    </section>
+
+    <section id="lcars" class="sec sec-series" aria-labelledby="lcars-h">
+      <h2 id="lcars-h">Building an LCARS computer</h2>
+      <p class="sec-note">A series in {{ len $series }} parts, from drawing a single elbow in Raylib to a journal that AI agents rewrite on request. Start at part 1.</p>
+      <ol class="series">
+        {{- range $i, $p := $series }}
+        <li>
+          <span class="part" aria-hidden="true">{{ add $i 1 }}</span>
+          <div>
+            <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+            <p class="meta"><span class="sr">Part {{ add $i 1 }}, </span><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2 Jan 2006" }}</time></p>
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+    </section>
+
+    <section id="writing" class="sec sec-writing" aria-labelledby="writing-h">
+      <h2 id="writing-h">Other writing</h2>
+      {{- range ($rest.GroupByDate "2006") }}
+      <div class="year">
+        <h3 class="year-n">{{ .Key }}</h3>
+        <ul>
+          {{- range .Pages }}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{- with .Params.subtitle }}<span class="sub">{{ . }}</span>{{ end }}
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </section>
+
+    <section id="about" class="sec sec-about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <div class="about">
+        <img src="{{ "profile.jpeg" | relURL }}" alt="Mihai Safta" width="112" height="112" loading="lazy">
+        <div>
+          <p>I’m a software architect and engineer living in Bucharest. I’m interested in most things software, from programming languages to architecture and design to hardware and automation. On the side I build things like a self-hosted white noise machine on a Raspberry Pi, a visual editor for stream processing, and a computer from the 24th century.</p>
+          <p class="links">
+            <a href="https://github.com/saftacatalinmihai">GitHub</a>
+            <a href="https://fosstodon.org/@mihaisafta" rel="me">Mastodon</a>
+            <a href="https://bsky.app/profile/mihai-safta.bsky.social">Bluesky</a>
+            <a href="https://www.linkedin.com/in/mihaisafta">LinkedIn</a>
+            <a href="mailto:saftacatalinmihai@gmail.com">Email</a>
+            <a href="{{ "about/" | relURL }}">More about me</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span class="corner corner-b" aria-hidden="true"></span>
+    <div class="bar bar-b">
+      <span class="seg seg-fill"></span>
+      <p class="seg seg-text"><span>Writing since 2019. Text licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>.</span></p>
+      <span class="seg seg-end" aria-hidden="true"></span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
