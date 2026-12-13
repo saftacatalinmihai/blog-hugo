@@ -29,7 +29,7 @@ Connect your Pi to some speakers
 
 {{< figure src="/rpi-white-noise.png" title="Raspberry py white noise" alt="raspberry-pi-white-noise">}}
 
-Write a script: `/home/pi/bin/whitenose.sh`
+Write a script: `/home/pi/bin/whitenoise.sh`
 It will call [omxplayer](https://www.raspberrypi.org/documentation/raspbian/applications/omxplayer.md) to start your preferred white noise sound.
 I used a free sample Airplane Cabin noise I found on the internet (10 hours long mp3, 1.4 GB) and added it to the /media directory of the Pi.
 
@@ -40,7 +40,7 @@ nohup omxplayer /media/Airpane_Cabin_White_Noise.mp3 &> ~/whitenoise.log
 
 Don’t forget to make it executable:
 
-`chmod +x /home/pi/bin/whitenose.sh`
+`chmod +x /home/pi/bin/whitenoise.sh`
 
 Then install the script in the Raspberry’s [cron](https://en.wikipedia.org/wiki/Cron) at your desired hour to go to sleep, in my case it’s [23:00](https://crontab.guru/#0_23_*).
 
@@ -49,7 +49,7 @@ Then install the script in the Raspberry’s [cron](https://en.wikipedia.org/wik
 That’s it… Every evening at 23:00 the sound will start.
 
 No need for white noise apps, no subscriptions, no asking Google Home to start white noise every evening, no internet connection required.
-Just a cheap Raspbery Pi, some old speakers and a bit of linux knowledge.
+Just a cheap Raspberry Pi, some old speakers and a bit of linux knowledge.
 
 {{< figure src="/huzzah!.gif" title="Huzzah!" alt="huzzah">}}
 
