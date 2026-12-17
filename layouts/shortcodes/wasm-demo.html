@@ -1,0 +1,21 @@
+{{- $game := .Get 0 -}}
+{{- $name := cond (eq $game "delve") "Delve" "Marshal UI" -}}
+{{- $media := cond (eq $game "delve") "jump-arc" "orbit" -}}
+<link rel="stylesheet" href="/play/demo.css">
+<section class="wasm-demo" aria-label="{{ $name }} demo" data-game="{{ $game }}">
+  <div class="demo-stage">
+    <video controls muted playsinline preload="none" poster="/ai-experiments/{{ $media }}.png" aria-label="{{ $name }} recording">
+      <source src="/ai-experiments/{{ $media }}.mp4" type="video/mp4">
+    </video>
+    <div class="demo-cover" hidden>
+      <button type="button" data-start>▶&ensp;Play {{ $name }}</button>
+      <button type="button" data-watch>Watch video</button>
+    </div>
+  </div>
+  <div class="demo-bar" hidden>
+    <strong>{{ $name }}</strong>
+    <button type="button" data-full>Full screen</button>
+    <button type="button" data-stop>Stop</button>
+  </div>
+</section>
+<script src="/play/demo.js" defer></script>

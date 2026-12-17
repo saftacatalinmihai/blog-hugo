@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raylib demo</title>
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#090e18;color:#eee;overscroll-behavior:none}
+body{display:grid;place-items:center;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:0}
+body.marshal canvas{width:min(100vw,160vh);height:min(100vh,62.5vw)}
+#status{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;font:16px/1.5 system-ui;background:#090e18}
+</style>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="status" role="status">Loading…</div>
+<script>
+const game = location.search === '?delve' ? 'delve' : 'marshal';
+document.body.className = game;
+const canvas = document.querySelector('canvas');
+const message = document.querySelector('#status');
+canvas.setAttribute('aria-label', game === 'delve' ? 'Delve' : 'Marshal UI');
+canvas.addEventListener('contextmenu', event => event.preventDefault());
+// Tab opens the in-game settings. Let keyboard users leave the canvas.
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape') window.frameElement?.closest('.wasm-demo')?.querySelector('[data-stop]').focus();
+});
+canvas.addEventListener('pointerdown', () => canvas.focus({preventScroll:true}));
+function failed() {
+  message.textContent = 'Could not run the demo. Check WebGL or try the video instead.';
+  message.style.display = 'grid';
+}
+window.addEventListener('error', failed);
+window.addEventListener('unhandledrejection', failed);
+canvas.addEventListener('webglcontextlost', failed);
+var Module = {
+  canvas, onAbort: failed,
+  onRuntimeInitialized() {
+    message.style.display = 'none';
+    canvas.focus({preventScroll:true});
+  }
+};
+if (window.WebAssembly && window.WebGLRenderingContext) {
+  const script = document.createElement('script');
+  script.src = game + '/index.js';
+  script.onerror = failed;
+  document.body.append(script);
+} else failed();
+</script>
+</body></html>

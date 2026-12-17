@@ -1,0 +1,91 @@
+--- src/game.c
++++ src/game.c
+@@ -1147 +1147 @@
+-    game->touch_mode = 0;
++    game->touch_mode = EM_ASM_INT({ return matchMedia('(pointer: coarse)').matches ? 1 : 0; });
+@@ -3644,4 +3644,4 @@
+-        return;
+-    }
+-    /* push the file to IndexedDB; skip if the previous push is still running */
+-    EM_ASM(if (!Module.delveSyncing) { Module.delveSyncing = 1; FS.syncfs(false, function () { Module.delveSyncing = 0; }); });
++        EM_ASM({ Module.delveWriteFailed = true; });
++        return;
++    }
++    EM_ASM({ Module.delveFlush(); });
+@@ -3784,0 +3785,5 @@
++EMSCRIPTEN_KEEPALIVE void delve_save(AppState *state)
++{
++    game_save_write(game_state_from_app(state), state, 1);
++}
++
+@@ -3826,2 +3831,13 @@
+         game->game_save_timer = config.save_interval;
++        if (game->touch_mode || screen_width < 620) game->run->show_help = 0;
++        /* Stop runs between frames, once there is a complete run to save. */
++        EM_ASM({
++            Module.delveStop = async function () {
++                Module.delveWriteFailed = false;
++                Module._delve_save($0);
++                Module.delveStopping = true;
++                var error = Module.delveLoadError || await Module.delveSyncing;
++                if (error || Module.delveWriteFailed) throw error || new Error('Delve save failed');
++            };
++        }, state);
+     }
+--- src/web_main.c
++++ src/web_main.c
+@@ -29,1 +29,1 @@
+-    if (!EM_ASM_INT({ return Module.delveSaveReady ? 1 : 0; })) return;
++    if (!EM_ASM_INT({ return Module.delveSaveReady && !Module.delveStopping ? 1 : 0; })) return;
+@@ -55,2 +55,8 @@
+         Module.delveSaveReady = 0;
++        var loaded = function (error) {
++            /* A failed read must not let a fresh run overwrite an existing one. */
++            if (error) console.error('Delve save unavailable', error);
++            Module.delveLoadError = error;
++            Module.delveSaveReady = 1;
++        };
+         try {
+@@ -59,6 +65,27 @@
+-            FS.syncfs(true, function (error) { Module.delveSaveReady = 1; });
+-        } catch (error) {
+-            Module.delveSaveReady = 1;
+-        }
+-        /* push the latest save when the page is hidden or closed: phones rarely say goodbye */
+-        var flush = function () { if (Module.delveSaveReady) FS.syncfs(false, function () {}); };
++            FS.syncfs(true, loaded);
++        } catch (error) {
++            loaded(error);
++        }
++        var pending = false;
++        var flush = Module.delveFlush = function () {
++            if (!Module.delveSaveReady || Module.delveStopping || Module.delveLoadError) return;
++            if (Module.delveSyncing) {
++                pending = true;
++                return;
++            }
++            /* Coalesce requests during each write. Stop waits for the entire drain. */
++            Module.delveSyncing = (async function () {
++                var error;
++                do {
++                    pending = false;
++                    try {
++                        error = await new Promise(resolve => FS.syncfs(false, resolve));
++                    } catch (e) {
++                        error = e;
++                    }
++                    if (error) console.error('Delve save failed', error);
++                } while (pending);
++                Module.delveSyncing = null;
++                return error;
++            })();
++        };
+--- marshal_raylib_demo.c
++++ marshal_raylib_demo.c
+@@ -2568,5 +2568 @@
+-    const char *right_hud = (g_last_save_us >= 0.0)
+-        ? ((g_last_save_us >= 1000.0)
+-            ? TextFormat("SAVED %.2fms | M: Music | HOT #%d (F6)", g_last_save_us * 0.001, state->reload_count)
+-            : TextFormat("SAVED %.0fus | M: Music | HOT #%d (F6)", g_last_save_us, state->reload_count))
+-        : TextFormat("M: Music | HOT #%d (F6)", state->reload_count);
++    const char *right_hud = "M: Music | Session only";

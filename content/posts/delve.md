@@ -11,14 +11,11 @@ I had the AI make a [Terraria](https://terraria.org/) clone in C using Raylib an
 One use case for the UI - how high should the player be able to jump ? I have no idea what value to give `jump_speed` but I know I want to be able to jump on a particular ledge. So you can hold `Alt` and drag up from the player to the height you want and it computes the jump speed for you.
 
 {{< post-media "ai-experiments/jump-arc.png" "ai-experiments/jump-arc.mp4" >}}
-{{< rawhtml >}}
-<video controls muted playsinline preload="none" width="752" height="552"
-       style="display:block;max-width:100%;height:auto;margin:auto"
-       poster="/ai-experiments/jump-arc.png" aria-label="Dragging the jump arc in Delve and checking jump speed in the player settings">
-  <source src="/ai-experiments/jump-arc.mp4" type="video/mp4">
-  <a href="/ai-experiments/jump-arc.mp4">Watch the jump height demo</a>
-</video>
-{{< /rawhtml >}}
+{{< wasm-demo "delve" >}}
+
+`A` / `D` to move, `Space` to jump, left click to dig. `H` hides the help. On a phone hold the arrows to move and touch the ground to dig.
+
+The WebAssembly version is single player. It saves the game in your browser (IndexedDB).
 
 *In the video I set the height to 6.2 tiles. `Ctrl + Right Click` on the player and you can see what I should have put in `jump_speed` - 26.01.*
 
