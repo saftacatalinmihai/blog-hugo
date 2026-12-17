@@ -1,0 +1,9 @@
+{{- /* Copy only the assets referenced by posts included in this build. */ -}}
+{{- range .Params -}}
+  {{- $path := . -}}
+  {{- with resources.Get $path -}}
+    {{- .Publish -}}
+  {{- else -}}
+    {{- errorf "Missing post media: %s" $path -}}
+  {{- end -}}
+{{- end -}}
