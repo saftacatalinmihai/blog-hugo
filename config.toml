@@ -1,4 +1,4 @@
-baseURL = 'https://blog.mihaisafta.com/'
+baseURL = 'https://mihai-safta.dev/'
 #baseURL = 'file:///Users/AQ12PO/Developer/blog-hugo/public/'
 
 theme = "LoveIt"
