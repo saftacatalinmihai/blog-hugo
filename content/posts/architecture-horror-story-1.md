@@ -2,6 +2,8 @@
 title: "Software Architecture Horror Story"
 subtitle: "Why modern software is slow and unreliable" 
 date: 2025-10-09T19:35:31+03:00
+aliases:
+  - /posts/architecture-horor-story-1/
 ---
 
 This is a tale of software architecture decision-making in large companies.

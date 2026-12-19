@@ -8,6 +8,9 @@ tags:
   - scala
   - cats
   - akka
+aliases:
+  - /post/pure-functional-stream-processing-in-scala-2/
+  - /posts/cats-and-akka_post_2/
 ---
 
 {{< figure src="/carbon.png" title="" alt="graph-dsl-code">}}
@@ -84,7 +87,7 @@ This is the split between pure FP and Akka streams. We are now in streaming terr
 
 * * *
 
-Now we can rewrite the code from the previous [post](/post/pure-functional-stream-processing-in-scala-1/#mapAsync-unsafeToFuture).
+Now we can rewrite the code from the previous [post](/posts/pure-functional-stream-processing-in-scala-1/#mapAsync-unsafeToFuture).
 
 <h6 id="refactor-1"></h6>
 

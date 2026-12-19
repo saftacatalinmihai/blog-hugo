@@ -8,6 +8,9 @@ tags:
   - scala
   - cats
   - akka
+aliases:
+  - /post/pure-functional-stream-processing-in-scala-1/
+  - /posts/cats-and-akka_post_1/
 ---
 
 In [Scala](https://www.scala-lang.org/) you can write [pure functional](https://en.wikipedia.org/wiki/Purely_functional_programming) code, similar to [Haskell](https://www.haskell.org/) or other [pure functional languages](https://en.wikipedia.org/wiki/List_of_programming_languages_by_type#Pure), but you’re not obligated to. Wikipedia categories Scala as an impure Functional language.

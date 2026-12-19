@@ -7,6 +7,8 @@ images: [rpi-white-noise.png]
 tags:
   - automation
   - self-host
+aliases:
+  - /post/rpi-white-noise/
 ---
 
 ### Theory

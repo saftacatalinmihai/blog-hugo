@@ -151,8 +151,8 @@ enableEmoji = true
         svgFavicon = ""
         # Android browser theme color
         themeColor = "#ffffff"
-        # Safari mask icon color
-        iconColor = "#5bbad5"
+        # Safari mask icon color (empty until static/safari-pinned-tab.svg exists)
+        iconColor = ""
         # Windows v8-10 tile color
         tileColor = "#da532c"
 
