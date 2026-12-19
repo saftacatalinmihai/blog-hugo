@@ -1,6 +1,9 @@
 ---
 title: "LCARS text editor"
 date: 2026-04-21T18:27:09+03:00
+description: "A Star Trek LCARS text editor built from scratch in C and Raylib for a personal Captain's log, compiled to WebAssembly. Part 3 of the LCARS series."
+tags:
+  - lcars
 images: 
   - "https://public.mihai-safta.dev/lcars_texted/lcars_texted.gif"
 seo:
@@ -65,3 +68,7 @@ Works better in the full screen version available [here](https://public.mihai-sa
 These feature may seem basic (for the text editor for instance), but remember I'm implementing this from scratch in Raylib, so it's a start...
 
 Works best on desktop. Did not look into making it mobile friendly yet.
+
+---
+
+**Next in the LCARS series:** [Part 4: Voice Recognition & UI Editing](/posts/lcars_voice/) · [Part 5: Software for One — My Star Trek Computer](/posts/lcars_journal/)

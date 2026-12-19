@@ -1,6 +1,9 @@
 ---
 title: "LCARS Raylib app - offline voice recognition & UI editing"
 date: 2026-06-25T18:19:44+03:00
+description: "Star Trek LCARS app in C and Raylib with offline Vosk voice dictation, a gap-buffer text editor, and a drag-and-drop UI layout editor — playable in the browser via WebAssembly."
+tags:
+  - lcars
 images: 
   - "https://public.mihai-safta.dev/lcars_voice_rec/lcars_voice.gif"
 videos:
@@ -101,3 +104,7 @@ A couple of things that aren't user-facing but made building this much more fun:
 As always, these features may sound basic — a text cursor, drag handles, dictation — but the point of the exercise is building them from scratch in [Raylib](https://www.raylib.com/), so each one is its own little rabbit hole. Next on the list: more UI element kinds - graphs, maps, etc... My goal is to make this usefull enough that I use it for myself every day: for journaling (Captain's Log), capturing data points, and viewing them. We'll see where it goes.
 
 Github code [repo](https://github.com/saftacatalinmihai/lcars).
+
+---
+
+**Next in the LCARS series:** [Part 5: Software for One — My Star Trek Computer [Built by AI Agents]](/posts/lcars_journal/) (the full Star Trek LCARS web console, calendar, AI crew, and 3D Enterprise) · [LCARS project site](https://lcars.mihai-safta.dev/)

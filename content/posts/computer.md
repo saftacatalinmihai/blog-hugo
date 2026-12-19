@@ -2,6 +2,9 @@
 title: "Computer"
 date: 2025-07-08T18:01:06+03:00
 draft: false
+description: "Recreating Star Trek's conversational LCARS computer with modern LLMs, dynamic SQL tool-calling, and self-modifying Python agents to replace everyday CRUD apps."
+tags:
+  - lcars
 ---
 
 ## 🖖 Re-Creating Star Trek's LCARS Computer With Modern LLMs
@@ -400,3 +403,7 @@ This project shows how close we've come to the science fiction dream of conversa
 — *End log.*
 
 ** Part of this blog post was written with the help (not by) AI (LLMs).
+
+---
+
+**See where this went:** [Software for One: My Star Trek Computer [Built by AI Agents]](/posts/lcars_journal/) (the full LCARS series starts at [Part 1: Raylib LCARS Elbow designer](/posts/lcars_elbow/)).

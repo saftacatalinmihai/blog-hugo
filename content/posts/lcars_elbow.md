@@ -1,6 +1,9 @@
 ---
 title: "Raylib LCARS Elbow designer"
 date: 2026-03-18T18:19:44+02:00
+description: "Interactive Star Trek LCARS elbow designer built in C and Raylib, running in the browser via WebAssembly. Part 1 of a series on building a personal LCARS app."
+tags:
+  - lcars
 images: 
   - "/lcars-elbow.png"
 seo:
@@ -35,3 +38,7 @@ var Module = {
 Just a fun little project for designing LCARS elbows.
 Click 'd' key for debug view.
 Code: <https://github.com/saftacatalinmihai/lcars/blob/main/lcars.c>
+
+---
+
+**Next in the LCARS series:** [Part 2: Raylib LCARS Frame](/posts/lcars_frame/) · [Part 3: LCARS Text Editor](/posts/lcars_texted/) · [Part 4: Voice Recognition & UI Editing](/posts/lcars_voice/) · [Part 5: Software for One — My Star Trek Computer](/posts/lcars_journal/)

@@ -3,7 +3,9 @@ title: "Software for One: My Star Trek Computer [Built by AI Agents]"
 subtitle: "The computer I've wanted since watching Star Trek as a kid in the 90s, built by a crew of AI agents - LCARS, part 5"
 date: 2026-10-18T14:07:00+03:00
 draft: false
-description: "A personal LCARS journal whose crew of AI agents changes the software when I ask: one SQLite table, Claude Code engineers I give orders to from my phone, and a 3D Enterprise in the browser. Software for one user."
+description: "A Star Trek LCARS web console for journaling, tasks, and calendar — evolved by AI agents on a C/SQLite server, with a walkable 3D Enterprise in the browser."
+tags:
+  - lcars
 images:
   - "https://public.mihai-safta.dev/lcars_journal/bridge-card.jpg"
 videos:
