@@ -22,11 +22,13 @@
     showPlayer();
     video.hidden = true;
     box.classList.add('playing');
-    frame = document.createElement('iframe');
-    frame.title = el('strong').textContent;
-    frame.src = '/play/?' + game;
-    frame.onload = () => frame?.focus({preventScroll:true});
-    stage.append(frame);
+    const activeFrame = document.createElement('iframe');
+    activeFrame.title = el('strong').textContent;
+    activeFrame.src = game === 'delve' ? (box.dataset.src || 'https://delve.mihai-safta.dev/') : '/play/?' + game;
+    if (game === 'delve') activeFrame.allow = 'autoplay';
+    activeFrame.onload = () => { if (frame === activeFrame) activeFrame.focus({preventScroll:true}); };
+    frame = activeFrame;
+    stage.append(activeFrame);
   };
   el('[data-watch]').onclick = () => {
     track('Demo Watch Video');
@@ -36,14 +38,19 @@
   };
   const stop = el('[data-stop]');
   stop.onclick = async () => {
-    const game = frame?.contentWindow.Module;
-    if (game?.delveStop) {
+    let frameModule = null;
+    try {
+      frameModule = frame?.contentWindow?.Module;
+    } catch {
+      frameModule = null;
+    }
+    if (frameModule?.delveStop) {
       stop.disabled = true;
-      stop.textContent = 'Saving…';
+      stop.textContent = frameModule.online ? 'Leaving…' : 'Saving…';
       let timer;
       try {
         await Promise.race([
-          game.delveStop(),
+          frameModule.delveStop(),
           new Promise((_, reject) => {
             timer = setTimeout(() => reject(new Error('Save timed out')), 8000);
           })
@@ -51,7 +58,7 @@
       } catch (error) {
         console.error('Could not confirm Delve save', error);
         if (!confirm('Delve could not confirm the save. Stop anyway and risk losing progress? Cancel to keep playing.')) {
-          game.delveStopping = false;
+          frameModule.delveStopping = false;
           frame.focus({preventScroll:true});
           return;
         }
@@ -59,6 +66,45 @@
         clearTimeout(timer);
         stop.disabled = false;
         stop.textContent = 'Stop';
+      }
+    } else if (frame && game === 'delve') {
+      const activeFrame = frame;
+      let targetOrigin = null;
+      try {
+        const parsed = new URL(activeFrame.src, location.href);
+        if (parsed.origin && parsed.origin !== 'null') targetOrigin = parsed.origin;
+      } catch {
+        targetOrigin = null;
+      }
+      if (targetOrigin) {
+        stop.disabled = true;
+        stop.textContent = 'Leaving…';
+        try {
+          await new Promise(resolve => {
+            const done = () => {
+              clearTimeout(timer);
+              window.removeEventListener('message', onMessage);
+              resolve();
+            };
+            const onMessage = event => {
+              if (event.source === activeFrame.contentWindow &&
+                  event.origin === targetOrigin &&
+                  event.data?.type === 'delve-stopped') {
+                done();
+              }
+            };
+            const timer = setTimeout(done, 1000);
+            window.addEventListener('message', onMessage);
+            try {
+              activeFrame.contentWindow?.postMessage({ type: 'delve-stop' }, targetOrigin);
+            } catch {
+              done();
+            }
+          });
+        } finally {
+          stop.disabled = false;
+          stop.textContent = 'Stop';
+        }
       }
     }
     track('Demo Stop', { mode: frame ? 'wasm' : 'video' });

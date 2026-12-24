@@ -15,9 +15,9 @@ The jump was a bit more interesting. How high should the player be able to jump 
 {{< post-media "ai-experiments/jump-arc.png" "ai-experiments/jump-arc.mp4" >}}
 {{< wasm-demo "delve" >}}
 
-`A` / `D` to move, `Space` to jump, left click to dig. `H` hides the help. On a phone hold the arrows to move and touch the ground to dig.
+Click **Play Delve** (or [open it full-screen](https://delve.mihai-safta.dev/)) to join the shared pilot mine. The number next to your player ID tells you how many people are online; the shared world is saved across server restarts. **Stop** leaves the mine.
 
-The [WebAssembly](https://webassembly.org) version here is single player. It saves the game in your browser using [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API).
+`A` / `D` to move, `Space` to jump, left click to dig. On a phone, use the left stick to move and push up to jump. Aim the right stick to mine or attack. Prefer your own world? [Play solo](https://delve.mihai-safta.dev/?solo) to keep your save in this browser.
 
 *In the video I set the height to 6.2 tiles. `Ctrl + Right Click` on the player and you can see what I should have put in `jump_speed` - 26.01.*
 

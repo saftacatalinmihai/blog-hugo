@@ -14,7 +14,8 @@ body.marshal canvas{width:min(100vw,160vh);height:min(100vh,62.5vw)}
 <canvas id="canvas" tabindex="0"></canvas>
 <div id="status" role="status">Loading…</div>
 <script>
-const game = location.search === '?delve' ? 'delve' : 'marshal';
+const params = new URLSearchParams(location.search);
+const game = params.has('delve') ? 'delve' : 'marshal';
 document.body.className = game;
 const canvas = document.querySelector('canvas');
 const message = document.querySelector('#status');
@@ -39,7 +40,9 @@ var Module = {
     canvas.focus({preventScroll:true});
   }
 };
-if (window.WebAssembly && window.WebGLRenderingContext) {
+if (game === 'delve') {
+  location.replace(params.has('solo') ? 'https://delve.mihai-safta.dev/?solo' : 'https://delve.mihai-safta.dev/');
+} else if (window.WebAssembly && window.WebGLRenderingContext) {
   const script = document.createElement('script');
   script.src = game + '/index.js';
   script.onerror = failed;
