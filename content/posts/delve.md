@@ -60,4 +60,6 @@ Some things I can leave out. If I [put a torch on the wall](https://github.com/s
 
 And since [the collision code](https://github.com/saftacatalinmihai/delve/blob/73c254886593e9e4599981cae370a42259632690/src/game.c#L713-L730) looks at the same tiles, if I dig a hole you should also be able to fall in it.
 
+I also extracted the reusable LAN replication and delta codec into a single-header C library ([`marshal_stream.h`](https://github.com/saftacatalinmihai/libs-and-skills/blob/main/libs/marshal_stream/marshal_stream.h)) with its own agent skill in [libs-and-skills](https://github.com/saftacatalinmihai/libs-and-skills).
+
 [Source code on GitHub](https://github.com/saftacatalinmihai/delve)

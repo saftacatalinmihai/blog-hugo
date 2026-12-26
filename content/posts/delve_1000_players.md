@@ -143,4 +143,4 @@ An in-memory copy of the game with larger limits stayed correct at every size te
 
 Honestly, the gameplay gives out first. At the pace the scripted players dig, 1,000 of them spread out would clear the whole mine in about 15 minutes, and they'd be sharing at most 14 enemies. The netcode is ready for a crowd the game doesn't know how to entertain yet. ⛏️
 
-[Source code on GitHub](https://github.com/saftacatalinmihai/delve), at the commit this was measured against.
+[Source code on GitHub](https://github.com/saftacatalinmihai/delve), at the commit this was measured against. The reusable LAN snapshot replication and range coder pieces live as a single-header C library in [libs-and-skills](https://github.com/saftacatalinmihai/libs-and-skills).

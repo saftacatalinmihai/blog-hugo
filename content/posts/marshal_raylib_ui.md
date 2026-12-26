@@ -41,6 +41,6 @@ Well... there's a [smaller dial for changing the maximum value](https://github.c
 
 Try lowering `MAX` and dragging the circle again. The [code for dragging](https://github.com/saftacatalinmihai/unravel-marshal-ui/blob/a12961d7388c04c097039d598d1b5b2124cb59ee/marshal_raylib_demo.c#L423-L443) asks Marshal for the limits as well, so you can't drag past the new maximum.
 
-I ended up using this UI in [Delve](/posts/delve/).
+I ended up using this UI in [Delve](/posts/delve/). The single-header UI and its agent skill are also packaged alongside the Handmade style and `marshal_stream.h` multiplayer library in [libs-and-skills](https://github.com/saftacatalinmihai/libs-and-skills).
 
-[Source code on GitHub](https://github.com/saftacatalinmihai/unravel-marshal-ui)
+[Source code on GitHub](https://github.com/saftacatalinmihai/unravel-marshal-ui) · [Single-header libs & skills](https://github.com/saftacatalinmihai/libs-and-skills)

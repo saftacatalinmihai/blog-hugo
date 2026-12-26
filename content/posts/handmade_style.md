@@ -71,3 +71,10 @@ To install the skill with the [skills CLI](https://github.com/vercel-labs/skills
 npx skills add \
   saftacatalinmihai/handmade-style -g
 ```
+
+It's also bundled with the Marshal UI and multiplayer skills (plus their single-header C libraries) in [libs-and-skills](https://github.com/saftacatalinmihai/libs-and-skills):
+
+```sh
+npx skills add \
+  saftacatalinmihai/libs-and-skills -g
+```
