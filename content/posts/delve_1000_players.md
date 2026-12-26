@@ -143,4 +143,24 @@ An in-memory copy of the game with larger limits stayed correct at every size te
 
 Honestly, the gameplay gives out first. At the pace the scripted players dig, 1,000 of them spread out would clear the whole mine in about 15 minutes, and they'd be sharing at most 14 enemies. The netcode is ready for a crowd the game doesn't know how to entertain yet. ⛏️
 
-[Source code on GitHub](https://github.com/saftacatalinmihai/delve), at the commit this was measured against. The reusable LAN snapshot replication and range coder pieces live as a single-header C library in [libs-and-skills](https://github.com/saftacatalinmihai/libs-and-skills).
+## Update: extracting the reusable multiplayer library
+
+After getting 1,000 players working, I looked at what part of Delve's multiplayer could be pulled out into a reusable single-header C library.
+
+Not all of it belongs in one. The 2-bits-per-player codec in `wire.h` works *because* it knows how Delve's slimes hop, how arrows fly and how dug stone pops out as a pickup. Trying to make that generic would ruin the compression or turn into a framework.
+
+The parts that don't care what the game is came out cleanly into a single-header Dependable C library, [`marshal_stream.h`](https://github.com/saftacatalinmihai/libs-and-skills/blob/main/libs/marshal_stream/marshal_stream.h), which now replaces Delve's old four-file `libmarshal_stream.a` library directly in [Delve](https://github.com/saftacatalinmihai/delve/commit/4ffee82) and runs live on [delve.mihai-safta.dev](https://delve.mihai-safta.dev/):
+
+- **Layered, libc-only by default.** Compiles cleanly from `-std=c89 -pedantic` through C23 and C++ with only the C standard library. Zstd compression, nonblocking IPv4 UDP, Marshal integration and the `NETWORK` radial UI pod are opt-in `#define`s.
+- **Same adaptive range coder.** The symmetric bit, symbol and integer range coder from `wire.h` lives at Layer 0, so another game can build its own custom predictive codec on top of it.
+- **Transport-agnostic replication state machine.** Instead of calling `recvfrom`, `sendto` and `malloc` internally, `MsSession` takes one caller-owned flat buffer sized to the actual frame and slot count (a small game takes tens of kilobytes instead of the old 3.2 MiB fixed struct) and exposes a pull API (`ms_session_packet_receive` / `ms_session_packet_pop`). With no sockets or stored function pointers inside the state, it survives `dlopen` hot reloads, runs deterministic packet-loss and outage tests without linker mocks, and fuzzes cleanly under ASan and UBSan.
+- **Session helpers and Marshal glue.** Includes pure-data helpers for client-side prediction replay (`MsInputRing`), repeating one-shot inputs over UDP (`MsEdgeStamp`), slot reuse (`MsSlotTable`), remote smoothing (`MsInterpClock`), plus optional Marshal schema hashing, layout verification and host-to-guest config sync (while keeping raw Marshal handles off the wire).
+
+I packaged `marshal_stream.h` together with [`marshal_raylib_ui.h`](https://github.com/saftacatalinmihai/libs-and-skills/blob/main/libs/marshal_raylib_ui/marshal_raylib_ui.h), the vendored Marshal runtime (with Delve's fixes) and all three agent skills (`handmade-style`, `marshal-raylib-ui` and the new `marshal-stream` skill) in one repository: **[saftacatalinmihai/libs-and-skills](https://github.com/saftacatalinmihai/libs-and-skills)**.
+
+```sh
+npx skills add \
+  saftacatalinmihai/libs-and-skills -g
+```
+
+[Delve source on GitHub](https://github.com/saftacatalinmihai/delve) · [Single-header libs & skills](https://github.com/saftacatalinmihai/libs-and-skills)
