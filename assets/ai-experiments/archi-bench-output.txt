@@ -1,0 +1,77 @@
+
+$ build/crowd -n 1000 -m 1 -w 1000 -e 20 -t 10
+1000 visitors in 1 models, joined in 0.0 s, 0 lost
+server: 20.2% of a core, 5 MB, socket buffers 1 MB (both ends)
+on the wire: about 7.2 MB/s; messages: 5.65 MB/s, 21999 messages/s, 2100 of them about people; largest interval 640 ms
+edits: 20/s sent, 20/s arrived at each visitor, 0 refused; delay median 21.7 ms, 99% under 49.8 ms, worst 52.0 ms
+still connected: 1000, lost 0; people decoded 23591, mistakes 0
+
+$ build/crowd -n 8000 -m 1 -w 8000 -e 20 -t 10
+8000 visitors in 1 models, joined in 0.4 s, 0 lost
+server: 41.6% of a core, 11 MB, socket buffers 2 MB (both ends)
+on the wire: about 11.3 MB/s; messages: 8.53 MB/s, 39996 messages/s, 7999 of them about people; largest interval 1000 ms
+edits: 20/s sent, 20/s arrived at each visitor, 0 refused; delay median 111.9 ms, 99% under 250.4 ms, worst 255.3 ms
+still connected: 8000, lost 0; people decoded 6817, mistakes 0
+
+$ build/crowd -n 15000 -m 1000 -w 3750 -e 1500 -t 10
+15000 visitors in 1000 models, joined in 3.6 s, 0 lost
+server: 93.9% of a core, 136 MB, socket buffers 2 MB (both ends)
+on the wire: about 7.7 MB/s; messages: 2.88 MB/s, 68688 messages/s, 45532 of them about people; largest interval 320 ms
+edits: 1500/s sent, 1/s arrived at each visitor, 0 refused; delay median 29.1 ms, 99% under 52.7 ms, worst 339.6 ms
+still connected: 15000, lost 0; people decoded 153, mistakes 0
+
+$ build/crowd -n 45 -m 1 -w 45 -e 15000 -t 10
+45 visitors in 1 models, joined in 0.0 s, 0 lost
+server: 65.3% of a core, 6 MB, socket buffers 0 MB (both ends)
+on the wire: about 113.2 MB/s; messages: 65.88 MB/s, 675517 messages/s, 886 of them about people; largest interval 50 ms
+edits: 15000/s sent, 14659/s arrived at each visitor, 0 refused; delay median 4.5 ms, 99% under 22.1 ms, worst 43.6 ms
+still connected: 45, lost 0; people decoded 10175, mistakes 0
+
+$ build/crowd -n 45 -m 1 -w 45 -e 20000 -t 10
+45 visitors in 1 models, joined in 0.0 s, 0 lost
+server: 59.6% of a core, 15 MB, socket buffers 19 MB (both ends)
+on the wire: about 151.0 MB/s; messages: 88.17 MB/s, 898061 messages/s, 524 of them about people; largest interval 50 ms
+edits: 20000/s sent, 19518/s arrived at each visitor, 0 refused; delay median 106.2 ms, 99% under 348.1 ms, worst 584.2 ms
+still connected: 45, lost 0; people decoded 4688, mistakes 0
+
+$ node tests/big-model.mjs one 100000, then node tests/frames.cjs <its link>
+399395 records in 4.7 s
+http://localhost:8799/m/6wp5mdT_yQe5DOKK#-OHR8kxEc8Hh83PYj13RnaXt
+open 2.3 s, first view complete after 0.9 s more, 163 MB of JavaScript memory
+everything on screen: move around               60 fps, median 17 ms, 95% 17 ms, worst 17 ms
+  100000 figures on screen
+zoom in from everything to 100%                 60 fps, median 17 ms, 95% 17 ms, worst 33 ms
+100%: move around fast                          60 fps, median 17 ms, 95% 17 ms, worst 33 ms
+  40 figures on screen
+40%: move around fast                           60 fps, median 17 ms, 95% 17 ms, worst 33 ms
+  234 figures on screen
+15%, straight after opening: move around        60 fps, median 17 ms, 95% 17 ms, worst 17 ms
+  1426 figures on screen
+zoom out to everything                          59 fps, median 17 ms, 95% 17 ms, worst 33 ms
+drag one figure                                 60 fps, median 17 ms, 95% 17 ms, worst 17 ms
+rename while everyone sees it                   58 fps, median 17 ms, 95% 17 ms, worst 33 ms
+drag a selection box over thousands             60 fps, median 17 ms, 95% 17 ms, worst 17 ms
+  selected 1290
+drag all of them                                60 fps, median 17 ms, 95% 17 ms, worst 17 ms
+let go                                          47 fps, median 17 ms, 95% 33 ms, worst 217 ms, blocked for 189 ms
+scroll the list of elements                     60 fps, median 17 ms, 95% 17 ms, worst 33 ms
+search the model                                60 fps, median 17 ms, 95% 17 ms, worst 17 ms
+search everything (Ctrl K)                      60 fps, median 17 ms, 95% 17 ms, worst 17 ms
+check the whole model                           57 fps, median 17 ms, 95% 17 ms, worst 67 ms, blocked for 79 ms
+
+Machine: Intel Xeon Processor (Cascadelake), 4 cores, Linux 6.12.113+deb13-amd64
+Editor: 85b764a, every row measured for 10 s
+
+| Visitors | Models | Edits/s sent | Arrived at each | Delay, median | 99% under | Server | Memory | On the wire | Wrong |
+|---|---|---|---|---|---|---|---|---|---|
+| 1000 | 1 | 20 | 20 | 21.7 ms | 49.8 ms | 20.2% of a core | 5 MB | 7.2 MB/s | none |
+| 8000 | 1 | 20 | 20 | 111.9 ms | 250.4 ms | 41.6% of a core | 11 MB | 11.3 MB/s | none |
+| 15000 | 1000 | 1500 | 1 | 29.1 ms | 52.7 ms | 93.9% of a core | 136 MB | 7.7 MB/s | none |
+| 45 | 1 | 15000 | 14659 | 4.5 ms | 22.1 ms | 65.3% of a core | 6 MB | 113.2 MB/s | none |
+| 45 | 1 | 20000 | 19518 | 106.2 ms | 348.1 ms | 59.6% of a core | 15 MB | 151.0 MB/s | none |
+
+Delay: from sending an edit until another visitor has it.
+Arrived at each: edits a second that one visitor got from the others in its model. In a small
+group its own are confirmed with a short reply instead, so of 45 visitors each gets 44/45.
+Server and Memory: the server process alone. Wrong: visitors that lost their connection,
+messages about people that were decoded wrongly, and edits that the server refused.
