@@ -153,7 +153,7 @@ You can check the numbers yourself. On a Linux machine, these commands measure t
 ```sh
 sudo apt-get install git gcc make \
   libsqlite3-dev zlib1g-dev
-git clone -b archi-bench \
+git clone -b claude/project-thread-pilpee \
   https://github.com/saftacatalinmihai/libs-and-skills
 cd libs-and-skills/apps/archi
 make bench
